@@ -45,7 +45,7 @@ public final class PeddlerGameTest implements TechniqueHostEntrypoint {
     private static final int CURVE_POINT_COUNT = 6;
     private static final int STRIKE_DEFINITION_COUNT = 13;
     private static final int FOLLOW_UP_COUNT = 2;
-    private static final double BASE_DAMAGE = 2.0;
+    private static final double BASE_DAMAGE = 4.0;
     private static final double ARMOR_DAMAGE = 0.5;
     private static final double EXHAUSTION_CURVE_PEAK = 1.4;
     private static final Map<UUID, MemoryTechniqueHost> HOSTS = new HashMap<>();

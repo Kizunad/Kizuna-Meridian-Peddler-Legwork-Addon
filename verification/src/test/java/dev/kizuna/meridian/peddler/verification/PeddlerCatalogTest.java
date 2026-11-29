@@ -30,7 +30,7 @@ public final class PeddlerCatalogTest {
     private static final int TECHNIQUE_COUNT = 10;
     private static final int VOLUME_COUNT = 3;
     private static final double MOVEMENT_SPEED = 0.4;
-    private static final double BASE_DAMAGE = 2.0;
+    private static final double BASE_DAMAGE = 4.0;
     private static final double ARMOR_DAMAGE = 0.5;
     private static final int FOLLOW_UP_COUNT = 2;
     private static final long TISSUE_MODIFIER_START_MILLIS = 2_800;

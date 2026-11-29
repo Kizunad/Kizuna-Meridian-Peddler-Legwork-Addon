@@ -8,7 +8,7 @@ books {
   leg_rules {
     ignore_held_items: true
     require_grounded: false
-    base_damage { value: 2 unit: DAMAGE_POINT }
+    base_damage { value: 4 unit: DAMAGE_POINT }
     armor_damage { value: 0.5 unit: DAMAGE_POINT }
     durability_cost: 1
   }
@@ -169,7 +169,7 @@ definitions {
       slot_id: "foot_meridians"
       matching: ANY_ATTRIBUTE_AT_LEAST_PHASE
       phase: FREE
-      amount { value: 6 unit: QI }
+      amount { value: 4 unit: QI }
       distribution: EVEN
     }
     work {
@@ -253,7 +253,7 @@ definitions {
       slot_id: "foot_meridians"
       matching: ANY_ATTRIBUTE_AT_LEAST_PHASE
       phase: FREE
-      amount { value: 8 unit: QI }
+      amount { value: 6 unit: QI }
       distribution: EVEN
     }
     work {
@@ -358,7 +358,7 @@ definitions {
       slot_id: "foot_meridians"
       matching: ANY_ATTRIBUTE_AT_LEAST_PHASE
       phase: FREE
-      amount { value: 8 unit: QI }
+      amount { value: 6 unit: QI }
       distribution: EVEN
     }
     work {
@@ -452,7 +452,7 @@ definitions {
       slot_id: "foot_meridians"
       matching: ANY_ATTRIBUTE_AT_LEAST_PHASE
       phase: FREE
-      amount { value: 12 unit: QI }
+      amount { value: 9 unit: QI }
       distribution: EVEN
     }
     work {
@@ -584,7 +584,7 @@ definitions {
       slot_id: "foot_meridians"
       matching: ANY_ATTRIBUTE_AT_LEAST_PHASE
       phase: FREE
-      amount { value: 8 unit: QI }
+      amount { value: 5 unit: QI }
       distribution: EVEN
     }
     work {
@@ -668,7 +668,7 @@ definitions {
       slot_id: "foot_meridians"
       matching: ANY_ATTRIBUTE_AT_LEAST_PHASE
       phase: GAS
-      amount { value: 12 unit: QI }
+      amount { value: 9 unit: QI }
       distribution: EVEN
     }
     work {
@@ -782,7 +782,7 @@ definitions {
       slot_id: "foot_meridians"
       matching: ANY_ATTRIBUTE_AT_LEAST_PHASE
       phase: GAS
-      amount { value: 10 unit: QI }
+      amount { value: 8 unit: QI }
       distribution: EVEN
     }
     work {
@@ -874,7 +874,7 @@ definitions {
       slot_id: "foot_meridians"
       matching: ANY_ATTRIBUTE_AT_LEAST_PHASE
       phase: GAS
-      amount { value: 30 unit: QI }
+      amount { value: 24 unit: QI }
       distribution: EVEN
     }
     work {
