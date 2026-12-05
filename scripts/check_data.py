@@ -50,7 +50,7 @@ def main() -> int:
         if metadata.get("entrypoints") != {"main": ["dev.kizuna.meridian.peddler.PeddlerVisits"]}:
             failures.append("fabric.mod.json: 正式包缺少行脚货郎入口")
         dependencies = metadata.get("depends", {})
-        for dependency in ("meridian_currency", "meridian_technique", "meridian_vanilla_damage", "meridian_human_host"):
+        for dependency in ("meridian_currency", "meridian_technique", "meridian_vanilla_damage", "meridian_human_host", "meridian_progression"):
             if dependency not in dependencies:
                 failures.append(f"fabric.mod.json: 缺少硬依赖 {dependency}")
         expected_catalog = f"data/{NAMESPACE}/technique_catalog.txtpb"

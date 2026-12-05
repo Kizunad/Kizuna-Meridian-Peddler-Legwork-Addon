@@ -33,6 +33,10 @@ public final class PeddlerCatalogTest {
     private static final double BASE_DAMAGE = 4.0;
     private static final double ARMOR_DAMAGE = 0.5;
     private static final int FOLLOW_UP_COUNT = 2;
+    private static final long WINDOW_BEFORE_RECOVERY_END_MILLIS = 250;
+    private static final long FOLLOW_UP_START_MILLIS = 400;
+    private static final long AFTER_RECOVERY_MILLIS = 500;
+    private static final double RATIO_TOLERANCE = 0.0001;
     private static final long TISSUE_MODIFIER_START_MILLIS = 2_800;
     private static final List<Long> CURVE_OFFSETS_MILLIS = List.of(0L, 150L, 950L, 1_750L, 9_000L, 11_000L);
     private static final double HORSE_STANCE_FORCE = 200.0;
@@ -140,6 +144,24 @@ public final class PeddlerCatalogTest {
         assertFalse(registry.findLatest(NAMESPACE + ":flying_kick").orElseThrow().getFollowUp()
                 .getTransitionsList().stream().anyMatch(transition ->
                         transition.getPrevious().getId().equals(NAMESPACE + ":push_kick")));
+    }
+
+    @Test
+    public void groundSweepFollowsMuleKickAtTheAnimationEntry() throws IOException {
+        // 动作规格写明尥蹶作前式、扫堂从 0.40 s 起播；窗口和其余承接边一样在前式收势结束前 250 ms 打开。
+        TechniqueRegistry registry = PeddlerCatalog.registry(PeddlerCatalog.load());
+        var mule = registry.findLatest(NAMESPACE + ":mule_kick").orElseThrow();
+        var sweep = registry.findLatest(NAMESPACE + ":ground_sweep").orElseThrow();
+        var transition = sweep.getFollowUp().getTransitionsList().stream()
+                .filter(candidate -> candidate.getPrevious().getId().equals(NAMESPACE + ":mule_kick"))
+                .findFirst();
+        assertTrue("扫堂没有承接尥蹶的边", transition.isPresent());
+        long recovery = mule.getPhases().getRecoveryMillis();
+        double ratio = (double) (recovery - WINDOW_BEFORE_RECOVERY_END_MILLIS) / recovery;
+        assertEquals(ratio, transition.get().getRecoveryStartRatio().getValue(), RATIO_TOLERANCE);
+        assertEquals(FOLLOW_UP_START_MILLIS, transition.get().getStartMillis());
+        assertEquals(AFTER_RECOVERY_MILLIS, transition.get().getAfterRecoveryMillis());
+        assertFalse("扫堂不该变成只能承接的式", sweep.getFollowUp().getOnlyFollowUp());
     }
 
     @Test

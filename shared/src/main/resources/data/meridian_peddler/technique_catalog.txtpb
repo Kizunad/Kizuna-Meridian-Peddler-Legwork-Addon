@@ -316,6 +316,15 @@ definitions {
       dedup_group: "ground_sweep"
     }
   }
+  # 动作规格：尥蹶作前式，扫堂从它的 0.40 s 起播；窗口和其余承接边一样在前式收势结束前 250 ms 打开。
+  follow_up {
+    transitions {
+      previous { id: "meridian_peddler:mule_kick" version: 1 }
+      recovery_start_ratio { value: 0.8571 unit: RATIO }
+      after_recovery_millis: 500
+      start_millis: 400
+    }
+  }
   presentation { icon_id: "meridian_peddler:ground_sweep" display_name: "扫堂" description: "大漠里的黑风暴刮起来时，漫天黄沙打得眼皮都抬不开，口鼻尽是土腥味。辨不清人影，它索性把重心沉到沙窝里，贴着地皮旋扫开去，听见骨头喀嚓断裂和栽倒的声音，便知踢中了。" }
   movement_speed_multiplier: 0.4
 }

@@ -4,7 +4,7 @@
 
 唯一目录是 [`shared/src/main/resources/data/meridian_peddler/technique_catalog.txtpb`](../../shared/src/main/resources/data/meridian_peddler/technique_catalog.txtpb)。功法库从 `custom.meridian_technique:catalogs` 发现目录并在服务器启动时合并验证。
 
-正式包硬依赖 `meridian_technique`、`meridian_vanilla_damage`、`meridian_human_host`、`meridian_currency` 和 `meridian_mob_inventory`。目录绑定 `human:adult@1`，所有腿击绑定 `human:leg_muscle` 六块组织，足经槽绑定 `human:foot_meridian`。验证模块使用 Human 导出的模板资源，不复制协议源码。
+正式包硬依赖 `meridian_technique`、`meridian_vanilla_damage`、`meridian_human_host`、`meridian_currency`、`meridian_mob_inventory` 和 `meridian_progression`（进度成就挂在它下面）。目录绑定 `human:adult@1`，所有腿击绑定 `human:leg_muscle` 六块组织，足经槽绑定 `human:foot_meridian`。验证模块使用 Human 导出的模板资源，不复制协议源码。
 
 ## 行脚货郎
 
