@@ -24,6 +24,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -93,6 +94,11 @@ public final class PeddlerVisits implements ModInitializer {
         });
     }
 
+    /** 这个实体是不是货郎；原版流浪商人不算。剧情按它记杀货郎、抢货的品德。 */
+    public static boolean peddler(Entity entity) {
+        return entity instanceof WanderingTrader trader && trader.hasAttached(LEAVES);
+    }
+
     private static boolean present(WanderingTrader trader) {
         // 开窗和确认时都核对期限，离场当刻收摊。
         return trader.level().getGameTime() < trader.getAttachedOrThrow(LEAVES);
@@ -133,7 +139,8 @@ public final class PeddlerVisits implements ModInitializer {
         }
     }
 
-    static boolean arrive(ServerLevel level, BlockPos pos) {
+    /** 在这里落一个装好担的货郎；自然到访走这条，别的模组的测试也用它召货郎。 */
+    public static boolean arrive(ServerLevel level, BlockPos pos) {
         // 只给成功落脚的新演员装担；重开窗口只读这个 UUID 的钱匣。
         var trader = EntityTypes.WANDERING_TRADER.create(level, EntitySpawnReason.EVENT);
         if (trader == null) {

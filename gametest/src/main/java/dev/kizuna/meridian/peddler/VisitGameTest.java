@@ -109,6 +109,17 @@ public final class VisitGameTest {
     }
 
     @GameTest
+    public void onlyVisitingPeddlerCountsAsPeddler(GameTestHelper test) {
+        // 剧情按这个入口认货郎记品德：到访装担的算，原版流浪商人不算。
+        var trader = visit(test);
+        test.assertTrue(PeddlerVisits.peddler(trader), "到访的货郎没认出来");
+        var plain = EntityTypes.WANDERING_TRADER.create(test.getLevel(), EntitySpawnReason.COMMAND);
+        test.assertTrue(!PeddlerVisits.peddler(plain), "原版流浪商人被当成货郎");
+        trader.discard();
+        test.succeed();
+    }
+
+    @GameTest
     public void survivalTradesShareVisit(GameTestHelper test) {
         // 甲买卷卖皮，乙从自己的窗口看同一担的余货。
         var level = test.getLevel();
