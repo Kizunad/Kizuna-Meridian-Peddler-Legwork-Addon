@@ -33,3 +33,13 @@
 承接边为：弹腿→鞭腿、弹腿→连环、扫堂→下劈、尥蹶→扫堂、鞭腿→不留行、飞踹→不留行；不留行只能承接。设计稿 §4.2 曾列出正蹬→飞踹，但动画规格明确写为「正蹬不作后式」并删除入口，本仓按动画规格执行。
 
 不留行的 `tissue_modifier` 从 2800 ms 起，曲线相对点为 0、150、950、1750、9000、11000 ms，力量与爆发峰值为 1.4。承接播放时刻由目录 `start_millis` 声明，宿主不按式名推导。
+
+## 功法谱里的立体示范
+
+学会的卷在功法谱里，每式简介下面多一行「示范」，点开是一小段会动的画面：假人把这一式使一遍，标出按哪个键、什么时候出手、够得着多远。本包有示范的式：下劈（`axe_kick`）、飞踹（`flying_kick`）、扫堂（`ground_sweep`）、蹲马步（`horse_stance`）、尥蹶（`mule_kick`）、正蹬（`push_kick`）、鞭腿（`roundhouse`）、弹腿（`snap_kick`）、连环（`triple_kick`）、不留行（`whirlwind`）。
+
+- 数据在 `assets/meridian_peddler/scene_demos/technique/<式名>.json`，每步的字是语言文件里的 `demo.meridian_peddler.<式名>.*`，中英文各一份；格式见界面框架 wiki 的 Scene-Demos。
+- 按键写 `$technique_key`，键下面的字写 `$technique_slot`：功法谱放的时候换成这一式所在槽位的键和「第 N 槽」，没装进槽时只写「这一式的槽位」。步骤文字里的 `%s` 也按同样的说法填。
+- 出手时刻、距离、冷却是照 `technique_catalog.txtpb` 写的。改了目录里这些数，示范里的时刻和文字要跟着改。
+- 假人的动作用 `player_animation` 驱动，播 Kizuna Players Animation 里这一式的动作。
+- 本包不依赖界面框架和功法谱；没装它们时这些文件没人读，不影响别的。
