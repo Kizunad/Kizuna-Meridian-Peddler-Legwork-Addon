@@ -4,6 +4,8 @@ import com.mojang.serialization.Codec;
 import dev.kizuna.meridian.inventory.MobInventories;
 import dev.kizuna.meridian.currency.Stall;
 import dev.kizuna.meridian.currency.TradeCounter;
+import java.util.Objects;
+import java.util.function.Function;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -56,6 +58,22 @@ public final class PeddlerVisits implements ModInitializer {
     static final AttachmentType<Long> NEXT = clock("next_visit");
     static final AttachmentType<Long> LEAVES = clock("leaves_at");
 
+    /** 开摊第一句；没人另外登记时，对谁都是同一句寻常招呼。 */
+    private static Function<ServerPlayer, Component> greeting = player ->
+            Component.translatable("merchant.meridian_peddler.greeting");
+
+    /** 换掉开摊第一句：剧情按来客的名声给不同的称呼和语气，只在模组初始化时登记一次。 */
+    public static void greeting(Function<ServerPlayer, Component> line) {
+        // 只换说的话，货单、价钱和钱匣都不经过这里。
+        greeting = Objects.requireNonNull(line, "line");
+    }
+
+    /** 这位来客走到担子跟前会听到的第一句。 */
+    public static Component greeting(ServerPlayer player) {
+        // 正式开摊和测试都从这里取，不另拼一句。
+        return greeting.apply(player);
+    }
+
     private static AttachmentType<Long> clock(String path) {
         // 世界与到访者各自保存游戏刻，睡觉跳过白昼不会提前刷新。
         return AttachmentRegistry.create(Identifier.fromNamespaceAndPath("meridian_peddler", path),
@@ -87,8 +105,7 @@ public final class PeddlerVisits implements ModInitializer {
             }
             if (present(trader) && buyer.isWithinEntityInteractionRange(trader, 0)) {
                 var stall = new Stall(trader.getUUID(), PACK, trader, (viewer, actor) -> present(trader));
-                var greeting = Component.translatable("merchant.meridian_peddler.greeting");
-                TradeCounter.open(buyer, stall, greeting);
+                TradeCounter.open(buyer, stall, greeting(buyer));
             }
             return InteractionResult.SUCCESS_SERVER;
         });
