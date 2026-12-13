@@ -111,6 +111,13 @@ definitions {
   }
   effects {
     at_millis: 1050
+    sound {
+      sound_id: "meridian_peddler:technique.snap_kick" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
+  effects {
+    at_millis: 1050
     leg_strike {
       shape: SINGLE_TARGET
       facing: STRIKE_FORWARD
@@ -192,6 +199,13 @@ definitions {
       id: "meridian_peddler:peddler_push_kick"
       duration: UNTIL_RECOVERY_END
       start_millis: 0
+    }
+  }
+  effects {
+    at_millis: 1950
+    sound {
+      sound_id: "meridian_peddler:technique.push_kick" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
   effects {
@@ -280,6 +294,13 @@ definitions {
   }
   effects {
     at_millis: 1850
+    sound {
+      sound_id: "meridian_peddler:technique.ground_sweep" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
+  effects {
+    at_millis: 1850
     leg_strike {
       shape: SECTOR
       facing: STRIKE_FORWARD
@@ -295,6 +316,13 @@ definitions {
       knockback_when_blocked: true
       last_strike: false
       dedup_group: "ground_sweep"
+    }
+  }
+  effects {
+    at_millis: 2350
+    sound {
+      sound_id: "meridian_peddler:technique.ground_sweep" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
   effects {
@@ -394,6 +422,13 @@ definitions {
   }
   effects {
     at_millis: 2000
+    sound {
+      sound_id: "meridian_peddler:technique.roundhouse" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
+  effects {
+    at_millis: 2000
     leg_strike {
       shape: SINGLE_TARGET
       facing: STRIKE_FORWARD
@@ -488,6 +523,13 @@ definitions {
   }
   effects {
     at_millis: 1550
+    sound {
+      sound_id: "meridian_peddler:technique.triple_kick" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
+  effects {
+    at_millis: 1550
     leg_strike {
       shape: SINGLE_TARGET
       facing: STRIKE_FORWARD
@@ -507,6 +549,13 @@ definitions {
   }
   effects {
     at_millis: 2150
+    sound {
+      sound_id: "meridian_peddler:technique.triple_kick" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
+  effects {
+    at_millis: 2150
     leg_strike {
       shape: SINGLE_TARGET
       facing: STRIKE_FORWARD
@@ -522,6 +571,13 @@ definitions {
       knockback_when_blocked: true
       last_strike: false
       dedup_group: "triple_kick_2"
+    }
+  }
+  effects {
+    at_millis: 2850
+    sound {
+      sound_id: "meridian_peddler:technique.triple_kick" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
   effects {
@@ -616,6 +672,13 @@ definitions {
       id: "meridian_peddler:peddler_mule_kick"
       duration: UNTIL_RECOVERY_END
       start_millis: 0
+    }
+  }
+  effects {
+    at_millis: 1450
+    sound {
+      sound_id: "meridian_peddler:technique.mule_kick" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
   effects {
@@ -732,6 +795,13 @@ definitions {
   }
   effects {
     at_millis: 1750
+    sound {
+      sound_id: "meridian_peddler:technique.flying_kick" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
+  effects {
+    at_millis: 1750
     leg_strike {
       shape: SINGLE_TARGET
       facing: STRIKE_FORWARD
@@ -814,6 +884,13 @@ definitions {
       id: "meridian_peddler:peddler_axe_kick"
       duration: UNTIL_RECOVERY_END
       start_millis: 0
+    }
+  }
+  effects {
+    at_millis: 2450
+    sound {
+      sound_id: "meridian_peddler:technique.axe_kick" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
   effects {
@@ -926,6 +1003,13 @@ definitions {
   }
   effects {
     at_millis: 3050
+    sound {
+      sound_id: "meridian_peddler:technique.whirlwind" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
+  effects {
+    at_millis: 3050
     leg_strike {
       shape: SECTOR
       facing: STRIKE_FORWARD
@@ -941,6 +1025,13 @@ definitions {
       knockback_when_blocked: true
       last_strike: false
       dedup_group: "whirlwind"
+    }
+  }
+  effects {
+    at_millis: 3250
+    sound {
+      sound_id: "meridian_peddler:technique.whirlwind" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
     }
   }
   effects {
@@ -1009,6 +1100,13 @@ definitions {
     interruptible_by_damage: true
   }
   cooldown_millis: 43000
+  effects {
+    at_millis: 0
+    sound {
+      sound_id: "meridian_peddler:technique.horse_stance" anchor: CASTER
+      volume { value: 0.7 unit: RATIO } pitch { value: 1 unit: RATIO } pitch_jitter { value: 0.05 unit: RATIO }
+    }
+  }
   effects {
     at_millis: 0
     presentation {

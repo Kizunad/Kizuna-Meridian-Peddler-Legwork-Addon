@@ -1,0 +1,62 @@
+{
+  "technique.snap_kick": {
+    "subtitle": "subtitles.meridian_technique.pool.leg",
+    "sounds": [
+      "meridian_technique:pool/leg/swing_a"
+    ]
+  },
+  "technique.push_kick": {
+    "subtitle": "subtitles.meridian_technique.pool.leg",
+    "sounds": [
+      "meridian_technique:pool/leg/swing_b"
+    ]
+  },
+  "technique.ground_sweep": {
+    "subtitle": "subtitles.meridian_technique.pool.leg",
+    "sounds": [
+      "meridian_technique:pool/leg/hit_a"
+    ]
+  },
+  "technique.roundhouse": {
+    "subtitle": "subtitles.meridian_technique.pool.leg",
+    "sounds": [
+      "meridian_technique:pool/leg/hit_b"
+    ]
+  },
+  "technique.triple_kick": {
+    "subtitle": "subtitles.meridian_technique.pool.leg",
+    "sounds": [
+      "meridian_technique:pool/leg/hit_c"
+    ]
+  },
+  "technique.mule_kick": {
+    "subtitle": "subtitles.meridian_technique.pool.leg",
+    "sounds": [
+      "meridian_technique:pool/leg/swing_c"
+    ]
+  },
+  "technique.flying_kick": {
+    "subtitle": "subtitles.meridian_technique.pool.leg",
+    "sounds": [
+      "meridian_technique:pool/leg/swing_d"
+    ]
+  },
+  "technique.axe_kick": {
+    "subtitle": "subtitles.meridian_technique.pool.leg",
+    "sounds": [
+      "meridian_technique:pool/leg/swing_e"
+    ]
+  },
+  "technique.whirlwind": {
+    "subtitle": "subtitles.meridian_technique.pool.leg",
+    "sounds": [
+      "meridian_technique:pool/leg/hit_d"
+    ]
+  },
+  "technique.horse_stance": {
+    "subtitle": "subtitles.meridian_technique.pool.leg",
+    "sounds": [
+      "meridian_technique:pool/leg/hit_e"
+    ]
+  }
+}
