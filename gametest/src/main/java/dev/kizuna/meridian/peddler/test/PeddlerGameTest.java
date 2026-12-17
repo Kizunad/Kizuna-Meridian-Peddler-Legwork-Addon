@@ -101,11 +101,12 @@ public final class PeddlerGameTest implements TechniqueHostEntrypoint {
                 continue;
             }
             for (TechniqueEffect effect : definition.getEffectsList()) {
-                if (!effect.hasLegStrike()) {
+                if (!effect.hasLimbStrike()) {
                     continue;
                 }
                 definitionsWithStrikes++;
-                var strike = effect.getLegStrike();
+                var strike = effect.getLimbStrike();
+                context.assertTrue(strike.hasLeg(), "千里腿的肢击没有选腿");
                 context.assertTrue(strike.getDamageTypeId().startsWith("meridian_peddler:"),
                         "伤害类型没有使用千里腿命名空间");
                 context.assertTrue(strike.getMaximumTargets() > 0, "腿击没有目标上限");

@@ -105,7 +105,7 @@ public final class PeddlerCatalogTest {
             assertEquals(entry.getValue(), work.getPower().getValue(), EPSILON);
             assertEquals(LEG_COUNT * entry.getValue(), work.getPower().getValue() * LEG_COUNT, EPSILON);
             long strikeCount = definition.getEffectsList().stream()
-                    .filter(TechniqueEffect::hasLegStrike).count();
+                    .filter(TechniqueEffect::hasLimbStrike).count();
             assertEquals(STRIKE_COUNTS.get(entry.getKey()).intValue(), strikeCount);
         }
     }
@@ -201,8 +201,8 @@ public final class PeddlerCatalogTest {
             throws IOException {
         // 单体腿击的伤害 ID 和出力腿必须是目录声明，不由宿主按式名推导。
         var definition = registry.findLatest(NAMESPACE + ":" + id).orElseThrow();
-        var strike = definition.getEffectsList().stream().filter(TechniqueEffect::hasLegStrike)
-                .findFirst().orElseThrow().getLegStrike();
+        var strike = definition.getEffectsList().stream().filter(TechniqueEffect::hasLimbStrike)
+                .findFirst().orElseThrow().getLimbStrike();
         assertEquals(NAMESPACE + ":" + damage, strike.getDamageTypeId());
         assertEquals(leg, strike.getLeg());
         assertEquals(MOVEMENT_SPEED, definition.getMovementSpeedMultiplier(), EPSILON);
