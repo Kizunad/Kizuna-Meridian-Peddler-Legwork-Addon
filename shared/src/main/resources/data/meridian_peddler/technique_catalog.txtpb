@@ -15,6 +15,7 @@ books {
 }
 volumes {
   id: "meridian_peddler:road"
+  draw_pool: true
   book_id: "meridian_peddler:legwork"
   display_name: "上卷·赶路"
   techniques { id: "meridian_peddler:snap_kick" version: 1 }
@@ -26,6 +27,7 @@ volumes {
 }
 volumes {
   id: "meridian_peddler:ambush"
+  draw_pool: true
   book_id: "meridian_peddler:legwork"
   display_name: "中卷·拦路"
   techniques { id: "meridian_peddler:roundhouse" version: 1 }
