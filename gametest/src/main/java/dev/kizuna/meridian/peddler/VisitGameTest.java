@@ -180,6 +180,7 @@ public final class VisitGameTest {
     @GameTest
     public void ordinaryMerchantsKeepVanillaTrades(GameTestHelper test) {
         // 同名普通流浪商人与村民都走原版菜单；真正在村民输出格取一次货。
+        // 村民挑书匠：农夫、渔夫、制箭师有铜钱货单，右键开的是铜钱交易窗（往来仓自己有用例），原版的在窗里的「换货」。
         var level = test.getLevel();
         try (var buyer = VisitCustomer.login(level, "EmeraldBuyer")) {
             var wanderer = test.spawn(EntityTypes.WANDERING_TRADER, 1, 1, 1);
@@ -190,7 +191,7 @@ public final class VisitGameTest {
             buyer.player().closeContainer();
             var villager = test.spawn(EntityTypes.VILLAGER, 1, 1, 1);
             villager.setVillagerData(villager.getVillagerData().withProfession(level.registryAccess(),
-                    VillagerProfession.FARMER));
+                    VillagerProfession.LIBRARIAN));
             var offers = new MerchantOffers();
             var offer = new MerchantOffer(new ItemCost(Items.EMERALD), new ItemStack(Items.BREAD), 1, 1, 0);
             offers.add(offer);
