@@ -98,7 +98,7 @@ public final class VisitGameTest {
                 test.assertTrue(nearby.size() == 1, "自然到访数应为一，得到 " + nearby.size());
                 var actor = nearby.getFirst();
                 test.assertTrue(next > level.getGameTime(), "未登记下次到访");
-                test.assertTrue(customer.open(actor).stock().buy().getFirst().available() == ROAD_LOAD, "担中无卷");
+                test.assertTrue(customer.open(actor).stock().buy().get(VisitCustomer.ROAD_ROW).available() == ROAD_LOAD, "担中无卷");
                 actor.discard();
             } finally {
                 level.setAttached(PeddlerVisits.NEXT, previous);
@@ -128,7 +128,7 @@ public final class VisitGameTest {
             a.carry(new ItemStack(item(FRAGMENT), SILVER));
             a.carry(new ItemStack(Items.LEATHER));
             var before = b.open(trader);
-            test.assertTrue(before.stock().buy().getFirst().available() == ROAD_LOAD, "乙看到的初始卷数");
+            test.assertTrue(before.stock().buy().get(VisitCustomer.ROAD_ROW).available() == ROAD_LOAD, "乙看到的初始卷数");
             a.settle(a.open(trader), Page.BUY);
             var service = CurrencyService.get(level.getServer());
             var purse = service.player(a.player()).contents();
@@ -139,7 +139,7 @@ public final class VisitGameTest {
             test.assertTrue(count(after, Items.LEATHER) == 0 && count(drawer, Items.LEATHER) == 1, "皮革交割");
             int remaining = count(after, item(CASH)) + count(after, item(FRAGMENT)) * FRAGMENT_VALUE;
             test.assertTrue(remaining == BUY_CHANGE + LEATHER_PRICE, "卖皮实收");
-            test.assertTrue(b.open(trader).stock().buy().getFirst().available() == ROAD_LOAD - 1, "两人未共摊");
+            test.assertTrue(b.open(trader).stock().buy().get(VisitCustomer.ROAD_ROW).available() == ROAD_LOAD - 1, "两人未共摊");
         }
         System.out.println("PEDDLER_TEST_OK survival_trades_share_visit");
         test.succeed();
@@ -161,17 +161,17 @@ public final class VisitGameTest {
             returned.load(input);
             test.assertTrue(level.addFreshEntity(returned), "实体未重载");
             test.assertTrue(returned.getUUID().equals(first.getUUID()), "到访身份变化");
-            test.assertTrue(owner.open(returned).stock().buy().getFirst().available() == ROAD_LOAD - 1, "重开补满");
+            test.assertTrue(owner.open(returned).stock().buy().get(VisitCustomer.ROAD_ROW).available() == ROAD_LOAD - 1, "重开补满");
             test.assertTrue(returned.getDespawnDelay() > 0, "离场期限未恢复");
             returned.discard();
             owner.player().setPos(Vec3.atBottomCenterOf(test.absolutePos(ASIDE)));
             var next = visit(test);
             test.assertTrue(!next.getUUID().equals(first.getUUID()), "新到访复用旧担");
             var opening = owner.open(next);
-            test.assertTrue(opening.stock().buy().getFirst().available() == ROAD_LOAD, "新到访没有装满一担");
+            test.assertTrue(opening.stock().buy().get(VisitCustomer.ROAD_ROW).available() == ROAD_LOAD, "新到访没有装满一担");
             owner.carry(new ItemStack(item(FRAGMENT), SILVER));
             owner.settle(opening, Page.BUY);
-            test.assertTrue(owner.open(next).stock().buy().getFirst().available() == ROAD_LOAD - 1, "新到访重复装担");
+            test.assertTrue(owner.open(next).stock().buy().get(VisitCustomer.ROAD_ROW).available() == ROAD_LOAD - 1, "新到访重复装担");
         }
         System.out.println("PEDDLER_TEST_OK reload_preserves_pack_and_new_visit_loads_once");
         test.succeed();

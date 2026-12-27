@@ -70,6 +70,9 @@ public final class PeddlerTradeScene implements FabricClientGameTest {
             ctx.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
             ctx.waitFor(client -> module.view != null && module.view.session.bill != null);
             checkBackdrop(shot("open"));
+            // 打开时选中的是排在最前的干粮，买卷要先点到卷那一行。
+            click("meridian_peddler:road_scroll");
+            ctx.waitFor(client -> module.view.session.bill != null);
             transact("purchase");
             shot("purchase");
             click("sell");

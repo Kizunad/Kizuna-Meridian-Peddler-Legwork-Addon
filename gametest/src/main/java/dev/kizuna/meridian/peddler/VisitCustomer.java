@@ -21,6 +21,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 
 record VisitCustomer(ServerPlayer player, RecordingConnection connection) implements AutoCloseable {
+    /** 售货页上卷排在干粮、火把后面。 */
+    static final int ROAD_ROW = 2;
+
     static VisitCustomer login(ServerLevel level, String name) {
         // 建立真实的玩家列表项，记录普通交互发出的窗口数据。
         var profile = new GameProfile(UUID.randomUUID(), name);
@@ -50,7 +53,7 @@ record VisitCustomer(ServerPlayer player, RecordingConnection connection) implem
     }
 
     void settle(TradeWire.Open open, Page page) {
-        // 两页的第一行分别是上卷与皮革，确认使用服务端的原报价。
+        // 收购页只有皮革，售货页取上卷那一行，确认使用服务端的原报价。
         var quote = select(open, page);
         confirm(quote);
     }
@@ -58,7 +61,8 @@ record VisitCustomer(ServerPlayer player, RecordingConnection connection) implem
     MerchantService.Quoted select(TradeWire.Open open, Page page) {
         // 从打开窗口时看到的货单版本取价。
         var trades = CurrencyService.get(player.level().getServer()).merchants();
-        var pick = new MerchantService.Selection(open.stock().version(), page, 0, 1, 1);
+        var pick = new MerchantService.Selection(open.stock().version(), page,
+                page == Page.BUY ? ROAD_ROW : 0, 1, 1);
         return trades.select(player, open.session(), pick);
     }
 

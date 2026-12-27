@@ -12,7 +12,7 @@
 
 游戏规则 `meridian_peddler:natural_visits` 控制新到访，生存世界默认开启。可选数据包 `meridian_peddler:no_natural_visits` 在加载时将该规则设为关闭，已到访的货郎按原定时间离开。专服 GameTest 自动加载所有可用数据包，只有货郎到访用例所在的独立测试环境临时开启规则。Fabric 客户端测试的新世界默认关闭 `spawn_mobs`，交易场景自行开启它。
 
-蓝袍货郎孙快腿手持收纳袋，普通主手右键打开交易窗口。三卷、火把、面包的占位售价分别是 120、240、480、3、12 文，皮革收购价 35 文，最多收 16 张。价格、量词和收购上限在[货单](../../fabric/src/main/resources/data/meridian_peddler/merchant_offers/pack.json)，各卷、火把和干粮的初装数量在[装担表](../../fabric/src/main/resources/data/meridian_peddler/loot_table/pack.json)。
+蓝袍货郎孙快腿手持收纳袋，普通主手右键打开交易窗口。货单从上到下是面包、火把、三卷：面包 12 文，火把 3 文，三卷 120、240、480 文，都是占位价；吃的排最前，新人打开第一眼就看得到（12-25）。皮革收购价 35 文，最多收 16 张。价格、量词和收购上限在[货单](../../fabric/src/main/resources/data/meridian_peddler/merchant_offers/pack.json)，各卷、火把和干粮的初装数量在[装担表](../../fabric/src/main/resources/data/meridian_peddler/loot_table/pack.json)。
 
 新到访只抽一次装担表。孙快腿按流浪商人和身体境界取得随身零钱。货款和找零直接从生物背囊收付，余额、零钱或格子不足时拒绝成交。所有玩家共用这一担，死亡时余货和钱币一起掉落。离场时货郎带走余货与收付所得，旧账保留在存档中，下一趟使用新钱匣。
 
